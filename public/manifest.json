@@ -1,42 +1,27 @@
 {
   "short_name": "GS",
-  "name": "Gustavo Schultz",
-  "description": "Portfólio bilíngue e currículo digital de Gustavo Schultz, Desenvolvedor Fullstack.",
-  "id": "/pt",
+  "name": "Gustavo Schultz — Fullstack Developer",
+  "description": "Portfólio bilíngue e dossiê de engenharia de Gustavo Schultz, Desenvolvedor Fullstack.",
+  "id": "/pt/",
   "scope": "/",
   "lang": "pt-BR",
   "dir": "ltr",
-  "categories": [
-    "portfolio",
-    "productivity",
-    "technology",
-    "programmer",
-    "development",
-    "software",
-    "web",
-    "web development",
-    "web design",
-    "web application"
-  ],
+  "categories": ["portfolio", "technology", "development", "software"],
   "icons": [
     {
-      "src": "favicon.svg",
+      "src": "/favicon.svg",
       "sizes": "any",
-      "type": "image/svg"
+      "type": "image/svg+xml",
+      "purpose": "any"
     },
     {
-      "src": "favicon.svg",
-      "type": "image/svg",
-      "sizes": "any"
-    },
-    {
-      "src": "favicon.svg",
-      "type": "image/svg",
-      "sizes": "any"
+      "src": "/favicon.ico",
+      "sizes": "32x32",
+      "type": "image/x-icon"
     }
   ],
-  "start_url": "/pt",
+  "start_url": "/pt/",
   "display": "standalone",
   "theme_color": "#121212",
-  "background_color": "#111111"
+  "background_color": "#121212"
 }

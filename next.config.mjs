@@ -9,10 +9,13 @@ const nextConfig = {
     unoptimized: true,
     formats: ["image/avif", "image/webp"],
   },
-  experimental: { optimizePackageImports: ["framer-motion", "d3-scale"] },
+  experimental: {
+    optimizePackageImports: ["motion", "lucide-react"],
+  },
   poweredByHeader: false,
   turbopack: { root: projectRoot },
   trailingSlash: true,
   output: "export",
 };
+
 export default nextConfig;

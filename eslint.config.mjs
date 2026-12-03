@@ -5,5 +5,14 @@ import nextTypescript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores([".next/**", "build/**", "node_modules/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "build/**",
+    "out/**",
+    "node_modules/**",
+    "next-env.d.ts",
+    ".playwright-mcp/**",
+    ".visual-review/**",
+    ".unslop-anything/**",
+  ]),
 ]);
