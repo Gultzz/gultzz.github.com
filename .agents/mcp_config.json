@@ -1,0 +1,59 @@
+{
+  "mcpServers": {
+    "argent": {
+      "command": "node",
+      "args": ["node_modules/@swmansion/argent/dist/cli.js", "mcp"],
+      "trust": true
+    },
+    "context7": {
+      "command": "npx.cmd",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    },
+    "playwright": {
+      "command": "npx.cmd",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--caps=vision,devtools,network"
+      ],
+      "disabled": false
+    },
+    "chrome-devtools": {
+      "command": "npx.cmd",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+    "shadcn": {
+      "command": "npx.cmd",
+      "args": ["-y", "shadcn@latest", "mcp"]
+    },
+    "next-devtools": {
+      "command": "npx.cmd",
+      "args": ["-y", "next-devtools-mcp@latest"],
+      "disabled": false
+    },
+    "motion": {
+      "type": "http",
+      "url": "https://mcp.motion.dev"
+    },
+    "dbhub": {
+      "command": "npx.cmd",
+      "args": ["-y", "@bytebase/dbhub@latest", "--transport", "stdio"]
+    },
+    "gsap": {
+      "command": "npx.cmd",
+      "args": ["-y", "@vinhnguyen/gsap-mcp"]
+    },
+    "lenis": {
+      "command": "npx.cmd",
+      "args": ["-y", "lenis-mcp-server"]
+    },
+    "expo": {
+      "command": "npx.cmd",
+      "args": ["-y", "expo-mcp@latest"]
+    },
+    "react-native-devtools": {
+      "command": "npx.cmd",
+      "args": ["-y", "react-native-devtools-mcp@latest"]
+    }
+  }
+}
