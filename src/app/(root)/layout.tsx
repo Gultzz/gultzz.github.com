@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { rootLocaleRedirectScript } from "../../lib/intro";
 import { siteName, siteUrl } from "../../lib/site";
 import { themeInitScript } from "../../lib/theme";
 import "../../styles/tokens.css";
@@ -26,8 +27,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c10" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#121212" },
   ],
 };
 
@@ -39,6 +40,12 @@ export default function RootLayout({
       <head>
         <meta name="color-scheme" content="dark light" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: rootLocaleRedirectScript }}
+        />
+        <noscript>
+          <meta httpEquiv="refresh" content="0;url=/pt/" />
+        </noscript>
       </head>
       <body>{children}</body>
     </html>

@@ -118,62 +118,6 @@ ol {
   padding-inline: var(--gutter);
 }
 
-/* Redirect landing page at / */
-.redirect-page {
-  min-height: 100dvh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1.25rem;
-  padding: 2rem;
-  text-align: center;
-  background-color: var(--bg);
-  color: var(--text);
-}
-
-.redirect-page__eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-}
-
-.redirect-page__title {
-  max-width: 18ch;
-  font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-}
-
-.redirect-page__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.875rem;
-  margin-top: 0.5rem;
-}
-
-.redirect-page__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.65rem 1.25rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  transition:
-    background-color var(--dur-fast) ease-out,
-    color var(--dur-fast) ease-out,
-    border-color var(--dur-fast) ease-out;
-}
-
-.redirect-page__link:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
 @media (forced-colors: active) {
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid Highlight;

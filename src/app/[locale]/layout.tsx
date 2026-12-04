@@ -11,6 +11,7 @@ import {
   locales,
   type Locale,
 } from "../../data/portfolio";
+import { introInitScript } from "../../lib/intro";
 import { searchVerification, siteName, siteUrl } from "../../lib/site";
 import { themeInitScript } from "../../lib/theme";
 import { Providers } from "../providers";
@@ -158,6 +159,10 @@ export default async function LocaleLayout({
       <head>
         <meta name="color-scheme" content="dark light" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
+        <noscript>
+          <style>{".intro-splash{display:none!important}"}</style>
+        </noscript>
       </head>
       <body>
         <Providers>{children}</Providers>

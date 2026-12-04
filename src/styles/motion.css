@@ -182,3 +182,265 @@
     transform: translate3d(0, 0, 0);
   }
 }
+
+/* ==========================================================================
+   Opening Intro Curtain (gabrielcalado.com-inspired + Gustavo Hero identity)
+   ========================================================================== */
+html[data-intro-skip="1"] .intro-splash {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    display: none !important;
+  }
+}
+
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: all;
+  overflow: hidden;
+}
+
+.intro-splash__blade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--accent);
+  will-change: transform;
+  animation: intro-blade-lift 0.68s cubic-bezier(0.76, 0, 0.24, 1) 1.74s forwards;
+}
+
+.intro-splash__curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: var(--bg);
+  color: var(--text);
+  will-change: transform;
+  animation: intro-curtain-lift 0.66s cubic-bezier(0.76, 0, 0.24, 1) 1.66s forwards;
+}
+
+.intro-splash__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 5vw, 3.5rem);
+  max-width: 100%;
+}
+
+.intro-splash__corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  animation: intro-bracket-in 0.45s var(--ease-out) 0.08s forwards;
+}
+
+.intro-splash__corner--tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--bracket);
+  border-left: 2px solid var(--bracket);
+}
+
+.intro-splash__corner--tr {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--bracket);
+  border-right: 2px solid var(--bracket);
+}
+
+.intro-splash__corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--bracket);
+  border-left: 2px solid var(--bracket);
+}
+
+.intro-splash__corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--bracket);
+  border-right: 2px solid var(--bracket);
+}
+
+.intro-splash__word {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 7.6vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  perspective: 700px;
+}
+
+.intro-splash__first {
+  color: var(--text);
+}
+
+.intro-splash__last {
+  color: var(--text-secondary);
+}
+
+.intro-splash__space {
+  display: inline-block;
+  width: 0.24em;
+}
+
+.intro-splash__clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-top: 0.08em;
+  margin-top: -0.08em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.intro-splash__char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(115%) rotateX(34deg);
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  animation: intro-char-rise 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.08s + var(--i) * 42ms);
+}
+
+.intro-splash__dot-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.intro-splash__dot {
+  display: inline-block;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(-1.55em) scale(1.35);
+  will-change: transform, opacity;
+  animation: intro-dot-drop 0.52s cubic-bezier(0.3, 1.65, 0.45, 1) 0.86s forwards;
+}
+
+.intro-splash__ring {
+  position: absolute;
+  left: 50%;
+  bottom: 0.14em;
+  width: 0.34em;
+  height: 0.34em;
+  margin-left: -0.17em;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: intro-ring-pop 0.58s var(--ease-out) 1.06s forwards;
+}
+
+.intro-splash__line {
+  display: block;
+  width: min(100%, 240px);
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: intro-line-draw 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.96s forwards;
+}
+
+.intro-splash__role {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 1.5vw, 0.9375rem);
+  font-weight: 600;
+  color: var(--accent-text);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: intro-sub-fade 0.4s var(--ease-out) 1.08s forwards;
+}
+
+@keyframes intro-bracket-in {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-char-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(115%) rotateX(34deg);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-dot-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.55em) scale(1.35);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-ring-pop {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+@keyframes intro-line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-sub-fade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-curtain-lift {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes intro-blade-lift {
+  to {
+    transform: translateY(-100%);
+  }
+}

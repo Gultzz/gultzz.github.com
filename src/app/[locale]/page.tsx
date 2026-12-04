@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { HalftoneFooter } from "../../components/layout/halftone-footer";
 import { TopNavBar } from "../../components/layout/top-nav-bar";
 import { AsciiAtmosphereCanvas } from "../../components/motion/ascii-atmosphere-canvas";
+import { IntroSplash } from "../../components/motion/intro-splash";
 import { ScrollProgressBar } from "../../components/motion/scroll-progress-bar";
 import { AboutSection } from "../../components/sections/about/about-section";
 import { ExperienceSection } from "../../components/sections/experience/experience-section";
@@ -25,6 +26,11 @@ export default async function PortfolioPage({
 
   return (
     <>
+      <IntroSplash
+        firstName={data.firstName}
+        lastName={data.lastName}
+        position={data.position}
+      />
       <SkipLink label={data.actions.skipToContent} targetId="content" />
       <ScrollProgressBar />
       <AsciiAtmosphereCanvas />
